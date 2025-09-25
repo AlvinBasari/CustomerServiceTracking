@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesifikasi Use Case - Sistem Pelacakan Layanan</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            line-height: 1.6; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #fff; 
+            color: #000; 
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border: 2px solid #000;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { 
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 16px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        h2 { 
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .actor-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+            background-color: #f9f9f9;
+        }
+        .actor {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .actor-desc {
+            font-size: 12px;
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .usecase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .usecase-table th, .usecase-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .usecase-table th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .usecase-detail {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+        }
+        .usecase-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        .usecase-field {
+            margin-bottom: 8px;
+        }
+        .field-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        .field-value {
+            display: inline-block;
+        }
+        .scenario-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        .scenario-table th, .scenario-table td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: left;
+        }
+        .scenario-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .step-num {
+            text-align: center;
+            font-weight: bold;
+            width: 40px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #000;
+            text-align: center;
+            font-size: 10px;
+        }
+        
+        /* Diagram & Modal Styles */
+        .diagram-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            border: 2px dashed #000;
+            padding: 20px 10px;
+        }
+        .diagram-item {
+            text-align: center;
+            width: 30%;
+            min-width: 150px;
+            margin-bottom: 10px;
+        }
+        .diagram-item img {
+            width: 100%;
+            max-width: 120px;
+            height: auto;
+            border: 1px solid #ccc;
+            padding: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            background-color: white;
+        }
+        .diagram-item img:hover {
+            opacity: 0.7;
+            border-color: #000;
+        }
+        .diagram-item p {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            padding-top: 60px; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            animation-name: zoom;
+            animation-duration: 0.6s;
+        }
+
+        @keyframes zoom {
+            from {transform:scale(0)} 
+            to {transform:scale(1)}
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Use Case Specification</h1>
+            <div class="subtitle">Sistem Aplikasi Web Customer Service & Tracking Perbaikan</div>
+        </div>
+
+        <h2>1. Pendahuluan</h2>
+        <p>Dokumen ini menjelaskan spesifikasi use case untuk "Sistem Aplikasi Web Customer Service & Tracking Perbaikan". Sistem ini dirancang untuk mengelola alur layanan perbaikan produk, mulai dari pelaporan oleh pelanggan hingga penyelesaian oleh teknisi, dengan supervisi dari admin. Dokumen ini mencakup identifikasi aktor, daftar use case, dan skenario interaksi dalam sistem.</p>
+
+        <h2>2. Aktor Sistem</h2>
+        <div class="actor-section">
+            <div class="actor">Primary Actors:</div>
+            <div class="actor-desc">
+                <strong>Pelanggan (Customer):</strong> Pengguna akhir yang membuat laporan kerusakan produk, melacak status perbaikan, dan memberikan umpan balik.
+            </div>
+            <div class="actor-desc">
+                <strong>Teknisi (Technician):</strong> Staf yang bertanggung jawab untuk melakukan perbaikan sesuai dengan tiket yang ditugaskan dan memperbarui progres pekerjaan.
+            </div>
+            <div class="actor-desc">
+                <strong>Admin/CS:</strong> Pengelola sistem yang memverifikasi tiket, menugaskan pekerjaan ke teknisi, mengelola data produk, dan memantau keseluruhan alur kerja.
+            </div>
+        </div>
+
+        <h2>3. Use Case Diagram</h2>
+        <div class="diagram-container">
+            <div class="diagram-item">
+                <img class="clickable-diagram" src="img/use_case_admin.svg" alt="Admin Use Case Diagram">
+                <p>Admin</p>
+            </div>
+            <div class="diagram-item">
+                <img class="clickable-diagram" src="img/use_case_technician.svg" alt="Technician Use Case Diagram">
+                <p>Teknisi</p>
+            </div>
+            <div class="diagram-item">
+                <img class="clickable-diagram" src="img/use_case_cust.svg" alt="Customer Use Case Diagram">
+                <p>Pelanggan</p>
+            </div>
+        </div>
+
+        <h2>4. Daftar Use Case</h2>
+        <table class="usecase-table">
+            <thead>
+                <tr>
+                    <th>UC-ID</th>
+                    <th>Nama Use Case</th>
+                    <th>Aktor Utama</th>
+                    <th>Prioritas</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>CUST-01</td><td>Membuat Tiket Layanan (via QR/Manual)</td><td>Pelanggan</td><td>Tinggi</td></tr>
+                <tr><td>CUST-02</td><td>Melacak Status Tiket</td><td>Pelanggan</td><td>Tinggi</td></tr>
+                <tr><td>CUST-03</td><td>Menerima Notifikasi Progres</td><td>Pelanggan</td><td>Tinggi</td></tr>
+                <tr><td>CUST-04</td><td>Memberikan Umpan Balik & Rating</td><td>Pelanggan</td><td>Sedang</td></tr>
+                <tr><td>ADMIN-01</td><td>Memverifikasi Tiket Masuk</td><td>Admin/CS</td><td>Tinggi</td></tr>
+                <tr><td>ADMIN-02</td><td>Menugaskan Tiket ke Teknisi</td><td>Admin/CS</td><td>Tinggi</td></tr>
+                <tr><td>ADMIN-03</td><td>Mengelola Produk & QR Code</td><td>Admin/CS</td><td>Sedang</td></tr>
+                <tr><td>ADMIN-04</td><td>Melihat Laporan & Statistik</td><td>Admin/CS</td><td>Tinggi</td></tr>
+                <tr><td>TECH-01</td><td>Melihat Daftar Tiket Tugas</td><td>Teknisi</td><td>Tinggi</td></tr>
+                <tr><td>TECH-02</td><td>Memperbarui Progres Tiket</td><td>Teknisi</td><td>Tinggi</td></tr>
+                <tr><td>TECH-03</td><td>Mengunggah Bukti Perbaikan</td><td>Teknisi</td><td>Tinggi</td></tr>
+                <tr><td>TECH-04</td><td>Menandai Tiket Selesai</td><td>Teknisi</td><td>Tinggi</td></tr>
+            </tbody>
+        </table>
+
+        <h2>5. Spesifikasi Use Case Detail</h2>
+
+        <div class="usecase-detail">
+            <div class="usecase-title">CUST-01: Membuat Tiket Layanan</div>
+            <div class="usecase-field"><span class="field-label">Aktor Utama:</span><span class="field-value">Pelanggan</span></div>
+            <div class="usecase-field"><span class="field-label">Prekondisi:</span><span class="field-value">Pelanggan memiliki produk yang ingin diperbaiki.</span></div>
+            <div class="usecase-field"><span class="field-label">Postkondisi:</span><span class="field-value">Tiket layanan baru dibuat dalam sistem dengan status "Menunggu Verifikasi".</span></div>
+            <div class="usecase-field"><span class="field-label">Skenario Sukses Utama:</span></div>
+            <table class="scenario-table">
+                <tr><th class="step-num">Langkah</th><th>Aktor</th><th>Aksi</th></tr>
+                <tr><td class="step-num">1</td><td>Pelanggan</td><td>Memindai QR code pada produk atau membuka halaman lapor manual.</td></tr>
+                <tr><td class="step-num">2</td><td>Sistem</td><td>Menampilkan form laporan kerusakan. Jika via QR, data produk terisi otomatis.</td></tr>
+                <tr><td class="step-num">3</td><td>Pelanggan</td><td>Mengisi data diri (nama, kontak), deskripsi kerusakan, dan mengunggah foto/video jika perlu.</td></tr>
+                <tr><td class="step-num">4</td><td>Pelanggan</td><td>Menekan tombol "Kirim Laporan".</td></tr>
+                <tr><td class="step-num">5</td><td>Sistem</td><td>Memvalidasi data. Jika valid, membuat tiket baru dan menyimpan data.</td></tr>
+                <tr><td class="step-num">6</td><td>Sistem</td><td>Menampilkan halaman konfirmasi dengan nomor tiket untuk pelacakan.</td></tr>
+                <tr><td class="step-num">7</td><td>Sistem</td><td>Mengirim notifikasi ke Admin/CS bahwa ada tiket baru.</td></tr>
+            </table>
+        </div>
+
+        <div class="usecase-detail">
+            <div class="usecase-title">ADMIN-02: Menugaskan Tiket ke Teknisi</div>
+            <div class="usecase-field"><span class="field-label">Aktor Utama:</span><span class="field-value">Admin/CS</span></div>
+            <div class="usecase-field"><span class="field-label">Prekondisi:</span><span class="field-value">Admin/CS sudah login. Terdapat tiket dengan status "Menunggu Verifikasi".</span></div>
+            <div class="usecase-field"><span class="field-label">Postkondisi:</span><span class="field-value">Tiket berhasil diverifikasi, ditugaskan ke teknisi, dan statusnya berubah menjadi "Diproses".</span></div>
+            <div class="usecase-field"><span class="field-label">Skenario Sukses Utama:</span></div>
+            <table class="scenario-table">
+                <tr><th class="step-num">Langkah</th><th>Aktor</th><th>Aksi</th></tr>
+                <tr><td class="step-num">1</td><td>Admin/CS</td><td>Membuka dashboard dan melihat daftar tiket baru.</td></tr>
+                <tr><td class="step-num">2</td><td>Admin/CS</td><td>Memilih satu tiket untuk ditinjau detailnya.</td></tr>
+                <tr><td class="step-num">3</td><td>Admin/CS</td><td>Memverifikasi kelengkapan dan validitas laporan.</td></tr>
+                <tr><td class="step-num">4</td><td>Admin/CS</td><td>Memilih teknisi yang tersedia dari daftar.</td></tr>
+                <tr><td class="step-num">5</td><td>Admin/CS</td><td>Menekan tombol "Verifikasi & Tugaskan".</td></tr>
+                <tr><td class="step-num">6</td><td>Sistem</td><td>Mengubah status tiket menjadi "Diproses" dan mencatat teknisi yang ditugaskan.</td></tr>
+                <tr><td class="step-num">7</td><td>Sistem</td><td>Mengirim notifikasi ke teknisi yang bersangkutan mengenai tugas baru.</td></tr>
+                <tr><td class="step-num">8</td><td>Sistem</td><td>Mengirim notifikasi ke pelanggan bahwa laporannya sedang diproses.</td></tr>
+            </table>
+        </div>
+
+        <div class="usecase-detail">
+            <div class="usecase-title">TECH-02: Memperbarui Progres Tiket</div>
+            <div class="usecase-field"><span class="field-label">Aktor Utama:</span><span class="field-value">Teknisi</span></div>
+            <div class="usecase-field"><span class="field-label">Prekondisi:</span><span class="field-value">Teknisi sudah login dan memiliki tiket yang ditugaskan kepadanya.</span></div>
+            <div class="usecase-field"><span class="field-label">Postkondisi:</span><span class="field-value">Progres perbaikan pada tiket diperbarui dan tercatat dalam sistem.</span></div>
+            <div class="usecase-field"><span class="field-label">Skenario Sukses Utama:</span></div>
+            <table class="scenario-table">
+                <tr><th class="step-num">Langkah</th><th>Aktor</th><th>Aksi</th></tr>
+                <tr><td class="step-num">1</td><td>Teknisi</td><td>Membuka dashboard dan memilih tiket yang sedang dikerjakan.</td></tr>
+                <tr><td class="step-num">2</td><td>Sistem</td><td>Menampilkan detail tiket dan daftar checklist progres perbaikan.</td></tr>
+                <tr><td class="step-num">3</td><td>Teknisi</td><td>Mencentang langkah perbaikan yang telah selesai (misal: "Pengecekan awal", "Penggantian komponen").</td></tr>
+                <tr><td class="step-num">4</td><td>Teknisi</td><td>Menambahkan catatan atau mengunggah foto bukti jika diperlukan.</td></tr>
+                <tr><td class="step-num">5</td><td>Teknisi</td><td>Menekan tombol "Simpan Progres".</td></tr>
+                <tr><td class="step-num">6</td><td>Sistem</td><td>Menyimpan pembaruan progres dan waktu pengerjaan.</td></tr>
+                <tr><td rowspan="step-num">7</td><td>Sistem</td><td>Memperbarui timeline pelacakan yang dapat dilihat oleh pelanggan.</td></tr>
+                <tr><td class="step-num">8</td><td>Sistem</td><td>(Opsional) Mengirim notifikasi ke pelanggan mengenai progres baru.</td></tr>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p><strong>Dokumen Spesifikasi Kebutuhan Sistem</strong></p>
+            <p>Versi 1.1 | September 2025</p>
+        </div>
+    </div>
+
+    <!-- The Modal -->
+    <div id="myModal" class="modal">
+      <span class="close">&times;</span>
+      <img class="modal-content" id="img01">
+    </div>
+
+    <script>
+    // Get the modal
+    var modal = document.getElementById('myModal');
+    var modalImg = document.getElementById("img01");
+
+    // Get all images with the class 'clickable-diagram' and attach the click event
+    var images = document.getElementsByClassName('clickable-diagram');
+    for (var i = 0; i < images.length; i++) {
+        images[i].onclick = function(){
+            modal.style.display = "block";
+            modalImg.src = this.src;
+        }
+    }
+
+    // Get the <span> element that closes the modal
+    var span = document.getElementsByClassName("close")[0];
+
+    // When the user clicks on <span> (x) or the modal background, close the modal
+    span.onclick = function() { 
+        modal.style.display = "none";
+    }
+    modal.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+    </script>
+
+</body>
+</html>

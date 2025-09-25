@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desain Autentikasi & Otorisasi - Sistem Pelacakan Layanan</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            line-height: 1.6; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #fff; 
+            color: #000; 
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border: 2px solid #000;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { 
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 16px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        h2 { 
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+        h3 { 
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        h4 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            margin-left: 10px;
+        }
+        .actor-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+            background-color: #f9f9f9;
+        }
+        .actor {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .actor-desc {
+            font-size: 12px;
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .usecase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .usecase-table th, .usecase-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .usecase-table th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .usecase-detail {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+        }
+        .usecase-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        .usecase-field {
+            margin-bottom: 8px;
+        }
+        .field-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        .field-value {
+            display: inline-block;
+        }
+        .scenario-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        .scenario-table th, .scenario-table td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: left;
+        }
+        .scenario-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .step-num {
+            text-align: center;
+            font-weight: bold;
+            width: 40px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #000;
+            text-align: center;
+            font-size: 10px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border: 1px solid #ccc;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        ul {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        ol {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        ul ul, ol ul {
+            margin-left: 20px;
+            list-style-type: circle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Desain Autentikasi & Otorisasi</h1>
+            <div class="subtitle">Sistem Aplikasi Web Customer Service & Tracking Perbaikan</div>
+        </div>
+
+        <h2>Metode Autentikasi</h2>
+
+        <h3>Untuk Admin dan Teknisi</h3>
+        <ul>
+            <li>Login standar dengan email/kata sandi</li>
+            <li>Gunakan Laravel Sanctum untuk autentikasi token API</li>
+            <li>Berbasis sesi untuk antarmuka web</li>
+            <li>Fungsionalitas reset kata sandi</li>
+        </ul>
+
+        <h3>Untuk Pelanggan</h3>
+        <ul>
+            <li>Login opsional</li>
+            <li>Saat membuat tiket, kumpulkan email/telepon untuk pelacakan</li>
+            <li>Untuk riwayat pribadi, pendaftaran/login opsional</li>
+            <li>Pelacakan melalui ID tiket atau tautan unik yang dikirim ke email/telepon</li>
+        </ul>
+
+        <h2>Otorisasi</h2>
+        <ul>
+            <li>Kontrol akses berbasis peran (RBAC)</li>
+            <li>Peran: pelanggan, teknisi, admin (dengan sub-peran)</li>
+            <li>Gunakan Laravel Gates dan Policies untuk izin yang terperinci</li>
+            <li>Middleware: auth, berbasis peran (misalnya, <code>'role:admin'</code>)</li>
+        </ul>
+
+        <h2>Detail Implementasi</h2>
+
+        <h3>Model Pengguna</h3>
+        <ul>
+            <li>Memperluas Laravel Authenticatable</li>
+            <li>Memiliki relasi peran (many-to-many)</li>
+            <li>Kata sandi dapat null untuk pelanggan</li>
+        </ul>
+
+        <h3>Guards</h3>
+        <ul>
+            <li><code>web</code>: Untuk antarmuka web</li>
+            <li><code>api</code>: Untuk endpoint API menggunakan Sanctum</li>
+        </ul>
+
+        <h3>Perlindungan Rute</h3>
+        <ul>
+            <li>Rute Admin: <code>middleware(['auth', 'role:admin'])</code></li>
+            <li>Rute Teknisi: <code>middleware(['auth', 'role:technician'])</code></li>
+            <li>Rute Pelanggan: publik, tetapi diautentikasi jika login</li>
+        </ul>
+
+        <h3>Pelacakan Pelanggan</h3>
+        <ul>
+            <li>Tiket dihubungkan berdasarkan email/telepon</li>
+            <li>URL pelacakan unik: <code>/track/{ticket_id}</code></li>
+            <li>Tidak diperlukan autentikasi untuk melihat status</li>
+        </ul>
+
+        <h3>Keamanan</h3>
+        <ul>
+            <li>Perlindungan CSRF untuk formulir web</li>
+            <li>Pembatasan laju (rate limiting) pada upaya login</li>
+            <li>Hashing kata sandi dengan bcrypt</li>
+            <li>Token API dengan kedaluwarsa</li>
+        </ul>
+
+        <h2>Contoh Alur</h2>
+
+        <h3>Login Admin</h3>
+        <ol>
+            <li><code>POST /login</code> dengan email/kata sandi</li>
+            <li>Validasi kredensial</li>
+            <li>Menerbitkan sesi/token</li>
+            <li>Mengarahkan ke dashboard</li>
+        </ol>
+
+        <h3>Pembuatan Tiket Pelanggan</h3>
+        <ol>
+            <li>Pengajuan formulir publik</li>
+            <li>Validasi data</li>
+            <li>Membuat tiket dengan status 'pending_verification'</li>
+            <li>Mengirim tautan pelacakan ke email/telepon</li>
+        </ol>
+
+        <h3>Pelacakan Pelanggan</h3>
+        <ol>
+            <li>Akses <code>/track/{id}</code> tanpa login</li>
+            <li>Menampilkan status tiket dan linimasa</li>
+        </ol>
+
+        <h2>Catatan</h2>
+        <ul>
+            <li>Pelanggan dapat mendaftar secara opsional untuk menyimpan riwayat pribadi</li>
+            <li>Admin dapat mengelola akun pengguna</li>
+            <li>Gunakan scaffolding autentikasi bawaan Laravel</li>
+        </ul>
+
+        <div class="footer">
+            <p><strong>Dokumen Spesifikasi Kebutuhan Sistem</strong></p>
+            <p>Versi 1.0 | September 2025</p>
+        </div>
+    </div>
+</body>
+</html>

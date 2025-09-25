@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skema Database - Sistem Pelacakan Layanan</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            line-height: 1.6; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #fff; 
+            color: #000; 
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border: 2px solid #000;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { 
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 16px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        h2 { 
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+        h3 { 
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        h4 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            margin-left: 10px;
+        }
+        .actor-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+            background-color: #f9f9f9;
+        }
+        .actor {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .actor-desc {
+            font-size: 12px;
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .usecase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .usecase-table th, .usecase-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .usecase-table th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .usecase-detail {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+        }
+        .usecase-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        .usecase-field {
+            margin-bottom: 8px;
+        }
+        .field-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        .field-value {
+            display: inline-block;
+        }
+        .scenario-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        .scenario-table th, .scenario-table td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: left;
+        }
+        .scenario-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .step-num {
+            text-align: center;
+            font-weight: bold;
+            width: 40px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #000;
+            text-align: center;
+            font-size: 10px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border: 1px solid #ccc;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        ul {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        ul ul {
+            margin-left: 20px;
+            list-style-type: circle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Desain Skema Database</h1>
+            <div class="subtitle">Sistem Aplikasi Web Customer Service & Tracking Perbaikan</div>
+        </div>
+
+        <h2>Ikhtisar Tabel</h2>
+
+        <h3>users</h3>
+        <ul>
+            <li><code>id</code> (kunci utama, auto increment)</li>
+            <li><code>name</code> (varchar 255)</li>
+            <li><code>email</code> (varchar 255, unique)</li>
+            <li><code>phone</code> (varchar 20)</li>
+            <li><code>role</code> (enum: customer, admin, technician)</li>
+            <li><code>password</code> (varchar 255, nullable - untuk login opsional)</li>
+            <li><code>email_verified_at</code> (timestamp, nullable)</li>
+            <li><code>created_at</code> (timestamp)</li>
+            <li><code>updated_at</code> (timestamp)</li>
+        </ul>
+
+        <h3>products</h3>
+        <ul>
+            <li><code>id</code> (kunci utama, auto increment)</li>
+            <li><code>name</code> (varchar 255)</li>
+            <li><code>description</code> (text)</li>
+            <li><code>qr_code</code> (varchar 255, unique)</li>
+            <li><code>created_at</code> (timestamp)</li>
+            <li><code>updated_at</code> (timestamp)</li>
+        </ul>
+
+        <h3>tickets</h3>
+        <ul>
+            <li><code>id</code> (kunci utama, auto increment)</li>
+            <li><code>customer_id</code> (foreign key ke users, nullable)</li>
+            <li><code>product_id</code> (foreign key ke products)</li>
+            <li><code>title</code> (varchar 255)</li>
+            <li><code>description</code> (text)</li>
+            <li><code>status</code> (enum: pending_verification, processing, completed, cancelled)</li>
+            <li><code>assigned_to</code> (foreign key ke users, nullable)</li>
+            <li><code>created_at</code> (timestamp)</li>
+            <li><code>updated_at</code> (timestamp)</li>
+            <li><code>completed_at</code> (timestamp, nullable)</li>
+        </ul>
+
+        <h3>ticket_progress</h3>
+        <ul>
+            <li><code>id</code> (kunci utama, auto increment)</li>
+            <li><code>ticket_id</code> (foreign key ke tickets)</li>
+            <li><code>step</code> (varchar 255) - misal, "Pemeriksaan Awal", "Penggantian Suku Cadang"</li>
+            <li><code>description</code> (text)</li>
+            <li><code>status</code> (enum: pending, in_progress, completed)</li>
+            <li><code>updated_by</code> (foreign key ke users)</li>
+            <li><code>media_urls</code> (json - array jalur file untuk foto/video)</li>
+            <li><code>created_at</code> (timestamp)</li>
+            <li><code>updated_at</code> (timestamp)</li>
+        </ul>
+
+        <h3>ratings</h3>
+        <ul>
+            <li><code>id</code> (kunci utama, auto increment)</li>
+            <li><code>ticket_id</code> (foreign key ke tickets)</li>
+            <li><code>rating</code> (tinyint 1-5)</li>
+            <li><code>feedback</code> (text, nullable)</li>
+            <li><code>created_at</code> (timestamp)</li>
+        </ul>
+
+        <h3>notifications</h3>
+        <ul>
+            <li><code>id</code> (kunci utama, auto increment)</li>
+            <li><code>ticket_id</code> (foreign key ke tickets)</li>
+            <li><code>user_id</code> (foreign key ke users)</li>
+            <li><code>type</code> (enum: email, whatsapp)</li>
+            <li><code>message</code> (text)</li>
+            <li><code>sent_at</code> (timestamp, nullable)</li>
+            <li><code>status</code> (enum: pending, sent, failed)</li>
+            <li><code>created_at</code> (timestamp)</li>
+        </ul>
+
+        <h3>roles (untuk manajemen peran admin)</h3>
+        <ul>
+            <li><code>id</code> (kunci utama, auto increment)</li>
+            <li><code>name</code> (varchar 50, unique) - misal, super_admin, cs, supervisor</li>
+        </ul>
+
+        <h3>user_roles (tabel pivot)</h3>
+        <ul>
+            <li><code>user_id</code> (foreign key ke users)</li>
+            <li><code>role_id</code> (foreign key ke roles)</li>
+            <li><code>assigned_at</code> (timestamp)</li>
+        </ul>
+
+        <h2>Relasi</h2>
+        <ul>
+            <li>users (pelanggan) -> tickets (many-to-one)</li>
+            <li>products -> tickets (one-to-many)</li>
+            <li>users (teknisi) -> tickets (assigned_to, many-to-one)</li>
+            <li>tickets -> ticket_progress (one-to-many)</li>
+            <li>tickets -> ratings (one-to-one)</li>
+            <li>tickets -> notifications (one-to-many)</li>
+            <li>users -> user_roles -> roles (many-to-many)</li>
+        </ul>
+
+        <h2>Indeks</h2>
+        <ul>
+            <li>users: email (unique)</li>
+            <li>products: qr_code (unique)</li>
+            <li>tickets: status, assigned_to, created_at</li>
+            <li>ticket_progress: ticket_id, status</li>
+            <li>notifications: ticket_id, status</li>
+        </ul>
+
+        <h2>Catatan</h2>
+        <ul>
+            <li>Login pelanggan bersifat opsional, sehingga password bisa null.</li>
+            <li>Kode QR unik per unit produk.</li>
+            <li>Pembaruan progres mencakup langkah-langkah checklist dengan unggahan media.</li>
+            <li>Notifikasi mendukung email dan WhatsApp (integrasi di masa mendatang).</li>
+            <li>Peran memungkinkan izin yang terperinci untuk admin.</li>
+        </ul>
+
+        <div class="footer">
+            <p><strong>Dokumen Spesifikasi Kebutuhan Sistem</strong></p>
+            <p>Versi 1.0 | September 2025</p>
+        </div>
+    </div>
+</body>
+</html>

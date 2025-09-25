@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriks Peran & Izin Pengguna - Sistem Pelacakan Layanan</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            line-height: 1.6; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #fff; 
+            color: #000; 
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border: 2px solid #000;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { 
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 16px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        h2 { 
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+        h3 { 
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        .actor-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+            background-color: #f9f9f9;
+        }
+        .actor {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .actor-desc {
+            font-size: 12px;
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .usecase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .usecase-table th, .usecase-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .usecase-table th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .usecase-detail {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+        }
+        .usecase-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        .usecase-field {
+            margin-bottom: 8px;
+        }
+        .field-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        .field-value {
+            display: inline-block;
+        }
+        .scenario-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        .scenario-table th, .scenario-table td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: left;
+        }
+        .scenario-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .step-num {
+            text-align: center;
+            font-weight: bold;
+            width: 40px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #000;
+            text-align: center;
+            font-size: 10px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border: 1px solid #ccc;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        ul {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        table.permissions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        table.permissions-table th, table.permissions-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+            vertical-align: top;
+        }
+        table.permissions-table th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+        }
+        table.permissions-table td:first-child {
+            text-align: left;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Matriks Peran & Izin Pengguna</h1>
+            <div class="subtitle">Sistem Aplikasi Web Customer Service & Tracking Perbaikan</div>
+        </div>
+
+        <h2>Roles</h2>
+        <ul>
+            <li><strong>Customer:</strong> Pengguna akhir yang melaporkan masalah dan melacak perbaikan. Login bersifat opsional.</li>
+            <li><strong>Technician:</strong> Menangani penugasan perbaikan dan memperbarui progres.</li>
+            <li><strong>Admin/CS:</strong> Mengelola tiket, produk, dan sistem. Sub-peran: CS (Customer Service), Supervisor.</li>
+            <li><strong>Super Admin:</strong> Akses penuh ke sistem, mengelola peran dan pengguna.</li>
+        </ul>
+
+        <h2>Permissions Matrix</h2>
+        <table class="permissions-table">
+            <thead>
+                <tr>
+                    <th>Permission</th>
+                    <th>Customer</th>
+                    <th>Technician</th>
+                    <th>Admin/CS</th>
+                    <th>Super Admin</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Create Ticket</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr>
+                <tr><td>View Own Tickets</td><td>✓</td><td>✗</td><td>✓</td><td>✓</td></tr>
+                <tr><td>View All Tickets</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Verify Tickets</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Assign Tickets to Technicians</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Update Ticket Progress</td><td>✗</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Mark Tickets Complete</td><td>✗</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Upload Media (Photos/Videos)</td><td>✓ (on create)</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                <tr><td>View Reports & Statistics</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Export Reports (PDF/Excel)</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Manage Products (CRUD)</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Generate QR Codes</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Manage Users</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr>
+                <tr><td>Manage Roles</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr>
+                <tr><td>Submit Ratings & Feedback</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr>
+                <tr><td>Receive Notifications</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Implementation in Laravel</h2>
+        <ul>
+            <li>Gunakan paket <code>Spatie Laravel Permission</code> untuk kontrol akses berbasis peran.</li>
+            <li>Definisikan <code>gates/policies</code> untuk setiap izin.</li>
+            <li>Gunakan <code>Middleware</code> untuk memeriksa peran pada rute.</li>
+        </ul>
+
+        <h2>Notes</h2>
+        <ul>
+            <li>Pelanggan dapat mengakses pelacakan tanpa login, tetapi rating memerlukan asosiasi.</li>
+            <li>Admin dapat melakukan tindakan teknisi jika diperlukan.</li>
+            <li>Sistem eskalasi: Admin menerima pengingat untuk tiket yang terlambat.</li>
+        </ul>
+
+        <div class="footer">
+            <p><strong>Dokumen Spesifikasi Kebutuhan Sistem</strong></p>
+            <p>Versi 1.0 | September 2025</p>
+        </div>
+    </div>
+</body>
+</html>

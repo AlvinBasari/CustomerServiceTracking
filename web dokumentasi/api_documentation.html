@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentasi API - Sistem Pelacakan Layanan</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            line-height: 1.6; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #fff; 
+            color: #000; 
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border: 2px solid #000;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { 
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 16px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        h2 { 
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+        h3 { 
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        h4 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            margin-left: 10px;
+        }
+        .actor-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+            background-color: #f9f9f9;
+        }
+        .actor {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .actor-desc {
+            font-size: 12px;
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .usecase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .usecase-table th, .usecase-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .usecase-table th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .usecase-detail {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+        }
+        .usecase-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        .usecase-field {
+            margin-bottom: 8px;
+        }
+        .field-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        .field-value {
+            display: inline-block;
+        }
+        .scenario-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        .scenario-table th, .scenario-table td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: left;
+        }
+        .scenario-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .step-num {
+            text-align: center;
+            font-weight: bold;
+            width: 40px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #000;
+            text-align: center;
+            font-size: 10px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border: 1px solid #ccc;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        ul {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        ul ul {
+            margin-left: 20px;
+            list-style-type: circle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Dokumentasi API</h1>
+            <div class="subtitle">Sistem Aplikasi Web Customer Service & Tracking Perbaikan</div>
+        </div>
+
+        <h2>Desain Arsitektur API</h2>
+
+        <h3>Autentikasi</h3>
+        <ul>
+            <li><code>POST /api/login</code> (login untuk admin/teknisi)</li>
+            <li><code>POST /api/logout</code> (logout)</li>
+            <li><code>POST /api/register</code> (opsional untuk pelanggan)</li>
+            <li><code>GET /api/user</code> (mendapatkan pengguna saat ini)</li>
+        </ul>
+
+        <h3>Endpoint Pelanggan</h3>
+        <ul>
+            <li><code>POST /api/tickets</code>
+                <ul>
+                    <li>Body: <code>product_qr</code> (opsional), <code>name</code>, <code>email</code>, <code>phone</code>, <code>description</code>, <code>media_files[]</code></li>
+                    <li>Membuat tiket dengan status 'pending_verification'</li>
+                </ul>
+            </li>
+            <li><code>GET /api/tickets/{id}</code>
+                <ul>
+                    <li>Mengembalikan detail tiket, linimasa progres, status</li>
+                </ul>
+            </li>
+            <li><code>POST /api/tickets/{id}/rate</code>
+                <ul>
+                    <li>Body: <code>rating</code> (1-5), <code>feedback</code></li>
+                    <li>Mengirimkan rating setelah penyelesaian</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Endpoint Admin</h3>
+        <ul>
+            <li><code>GET /api/admin/tickets</code>
+                <ul>
+                    <li>Parameter kueri: <code>status</code>, <code>assigned_to</code>, <code>date_range</code></li>
+                    <li>Mengembalikan daftar tiket yang dipaginasi</li>
+                </ul>
+            </li>
+            <li><code>PUT /api/admin/tickets/{id}/verify</code>
+                <ul>
+                    <li>Memverifikasi tiket, mengubah status menjadi 'processing'</li>
+                </ul>
+            </li>
+            <li><code>PUT /api/admin/tickets/{id}/assign</code>
+                <ul>
+                    <li>Body: <code>technician_id</code></li>
+                    <li>Menugaskan tiket ke teknisi</li>
+                </ul>
+            </li>
+            <li><code>GET /api/admin/dashboard</code>
+                <ul>
+                    <li>Mengembalikan statistik: total tiket, tertunda, selesai, rata-rata waktu perbaikan</li>
+                </ul>
+            </li>
+            <li><code>GET /api/admin/reports</code>
+                <ul>
+                    <li>Parameter kueri: <code>period</code>, <code>type</code> (excel/pdf)</li>
+                    <li>Menghasilkan dan mengembalikan file laporan</li>
+                </ul>
+            </li>
+            <li>Manajemen Produk (CRUD):
+                <ul>
+                    <li><code>GET /api/admin/products</code></li>
+                    <li><code>POST /api/admin/products</code> (membuat produk dengan generasi QR)</li>
+                    <li><code>PUT /api/admin/products/{id}</code></li>
+                    <li><code>DELETE /api/admin/products/{id}</code></li>
+                </ul>
+            </li>
+            <li>Manajemen Pengguna:
+                <ul>
+                    <li><code>GET /api/admin/users</code></li>
+                    <li><code>POST /api/admin/users</code> (membuat admin/teknisi)</li>
+                    <li><code>PUT /api/admin/users/{id}/roles</code></li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Endpoint Teknisi</h3>
+        <ul>
+            <li><code>GET /api/technician/tickets</code>
+                <ul>
+                    <li>Mengembalikan tiket yang ditugaskan</li>
+                </ul>
+            </li>
+            <li><code>GET /api/technician/tickets/{id}</code>
+                <ul>
+                    <li>Mengembalikan detail tiket dengan langkah-langkah progres</li>
+                </ul>
+            </li>
+            <li><code>PUT /api/technician/tickets/{id}/progress</code>
+                <ul>
+                    <li>Body: <code>step</code>, <code>description</code>, <code>status</code>, <code>media_files[]</code></li>
+                    <li>Memperbarui daftar periksa progres</li>
+                </ul>
+            </li>
+            <li><code>POST /api/technician/tickets/{id}/complete</code>
+                <ul>
+                    <li>Menandai tiket sebagai selesai, memicu notifikasi</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Unggah File</h3>
+        <ul>
+            <li><code>POST /api/upload</code>
+                <ul>
+                    <li>Data formulir multipart: <code>files[]</code></li>
+                    <li>Mengembalikan URL file</li>
+                    <li>Digunakan untuk pembuatan tiket dan pembaruan progres</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Notifikasi</h3>
+        <ul>
+            <li><code>POST /api/notifications/send</code>
+                <ul>
+                    <li>Endpoint internal untuk mengirim email/WhatsApp</li>
+                    <li>Dipicu pada perubahan status</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Middleware</h3>
+        <ul>
+            <li>Middleware Auth untuk rute yang dilindungi</li>
+            <li>Akses berbasis peran: admin, teknisi</li>
+            <li>Autentikasi opsional untuk pelacakan pelanggan</li>
+        </ul>
+
+        <h3>Format Respons</h3>
+        <ul>
+            <li>Sukses: <pre><code class="language-json">{ "success": true, "data": {...}, "message": "..." }</code></pre></li>
+            <li>Error: <pre><code class="language-json">{ "success": false, "error": "..." }</code></pre></li>
+        </ul>
+
+        <h3>Catatan</h3>
+        <ul>
+            <li>Semua endpoint menggunakan JSON</li>
+            <li>Paginasi untuk endpoint daftar</li>
+            <li>Unggahan file disimpan di public/uploads atau penyimpanan cloud</li>
+            <li>Pemindaian QR ditangani di frontend, API memvalidasi kode QR</li>
+        </ul>
+
+        <div class="footer">
+            <p><strong>Dokumen Spesifikasi Kebutuhan Sistem</strong></p>
+            <p>Versi 1.1 | September 2025</p>
+        </div>
+    </div>
+</body>
+</html>

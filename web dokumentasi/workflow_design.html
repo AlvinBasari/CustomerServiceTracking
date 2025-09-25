@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desain Alur Kerja - Sistem Pelacakan Layanan</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            line-height: 1.6; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #fff; 
+            color: #000; 
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border: 2px solid #000;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { 
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 16px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        h2 { 
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+        h3 { 
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        h4 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            margin-left: 10px;
+        }
+        .actor-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+            background-color: #f9f9f9;
+        }
+        .actor {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .actor-desc {
+            font-size: 12px;
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .usecase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .usecase-table th, .usecase-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .usecase-table th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .usecase-detail {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+        }
+        .usecase-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        .usecase-field {
+            margin-bottom: 8px;
+        }
+        .field-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        .field-value {
+            display: inline-block;
+        }
+        .scenario-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        .scenario-table th, .scenario-table td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: left;
+        }
+        .scenario-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .step-num {
+            text-align: center;
+            font-weight: bold;
+            width: 40px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #000;
+            text-align: center;
+            font-size: 10px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border: 1px solid #ccc;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        ul {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        ol {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        ul ul, ol ul {
+            margin-left: 20px;
+            list-style-type: circle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Alur Kerja Status Tiket & Pelacakan Progres</h1>
+            <div class="subtitle">Sistem Aplikasi Web Customer Service & Tracking Perbaikan</div>
+        </div>
+
+        <h2>Status Tiket</h2>
+        <ul>
+            <li><strong>pending_verification</strong>: Status awal setelah pengajuan pelanggan</li>
+            <li><strong>processing</strong>: Setelah verifikasi dan penugasan oleh admin</li>
+            <li><strong>completed</strong>: Ketika teknisi menandai sebagai selesai</li>
+            <li><strong>cancelled</strong>: Jika tiket tidak valid atau dibatalkan</li>
+        </ul>
+
+        <h2>Diagram Alur Kerja</h2>
+<pre><code>
+stateDiagram-v2
+    [*] --&gt; pending_verification: Pelanggan mengajukan tiket
+    pending_verification --&gt; processing: Admin memverifikasi &amp; menugaskan
+    processing --&gt; completed: Teknisi menyelesaikan perbaikan
+    processing --&gt; cancelled: Admin membatalkan
+    completed --&gt; [*]
+    cancelled --&gt; [*]
+</code></pre>
+
+        <h2>Pelacakan Progres</h2>
+        <ul>
+            <li>Setiap tiket memiliki beberapa langkah progres</li>
+            <li>Langkah-langkah ditentukan per jenis produk atau daftar periksa umum</li>
+            <li>Teknisi memperbarui setiap langkah dengan status dan media</li>
+        </ul>
+
+        <h3>Contoh Langkah Progres</h3>
+        <ol>
+            <li>Pemeriksaan Awal</li>
+            <li>Diagnosis</li>
+            <li>Pengadaan Suku Cadang</li>
+            <li>Pekerjaan Perbaikan</li>
+            <li>Pengujian</li>
+            <li>Pemeriksaan Akhir</li>
+        </ol>
+
+        <h2>Tampilan Linimasa</h2>
+        <ul>
+            <li>Pelanggan melihat linimasa mirip dengan pelacakan paket</li>
+            <li>Menampilkan tanggal dan deskripsi untuk setiap perubahan status</li>
+            <li>Termasuk langkah-langkah progres dengan stempel waktu</li>
+        </ul>
+
+        <h2>Sistem Eskalasi</h2>
+        <ul>
+            <li>Jika tiket dalam status 'processing' &gt; X hari tanpa pembaruan, beri tahu admin</li>
+            <li>Pengingat otomatis kepada teknisi</li>
+            <li>Ambang batas yang dapat dikonfigurasi</li>
+        </ul>
+
+        <h2>Pemicu Notifikasi</h2>
+        <ul>
+            <li>Perubahan status: pending_verification &rarr; processing &rarr; completed</li>
+            <li>Pembaruan progres</li>
+            <li>Peringatan eskalasi</li>
+        </ul>
+
+        <h2>Implementasi</h2>
+        <ul>
+            <li>Status disimpan di tabel <code>tickets</code></li>
+            <li>Progres di tabel <code>ticket_progress</code></li>
+            <li><code>Events/Listeners</code> untuk perubahan status</li>
+            <li><code>Scheduled job</code> untuk pemeriksaan eskalasi</li>
+        </ul>
+
+        <h2>Catatan</h2>
+        <ul>
+            <li>Admin dapat mengganti status jika diperlukan</li>
+            <li>Pelanggan menerima notifikasi pada perubahan status utama</li>
+            <li>Pembaruan progres bersifat internal, tetapi terlihat oleh pelanggan</li>
+        </ul>
+
+        <div class="footer">
+            <p><strong>Dokumen Spesifikasi Kebutuhan Sistem</strong></p>
+            <p>Versi 1.0 | September 2025</p>
+        </div>
+    </div>
+</body>
+</html>

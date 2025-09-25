@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rencana Sistem Notifikasi - Sistem Pelacakan Layanan</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            line-height: 1.6; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #fff; 
+            color: #000; 
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border: 2px solid #000;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { 
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 16px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        h2 { 
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+        h3 { 
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        h4 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            margin-left: 10px;
+        }
+        .actor-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+            background-color: #f9f9f9;
+        }
+        .actor {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .actor-desc {
+            font-size: 12px;
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .usecase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .usecase-table th, .usecase-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .usecase-table th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .usecase-detail {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+        }
+        .usecase-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        .usecase-field {
+            margin-bottom: 8px;
+        }
+        .field-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        .field-value {
+            display: inline-block;
+        }
+        .scenario-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        .scenario-table th, .scenario-table td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: left;
+        }
+        .scenario-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .step-num {
+            text-align: center;
+            font-weight: bold;
+            width: 40px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #000;
+            text-align: center;
+            font-size: 10px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border: 1px solid #ccc;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        ul {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        ol {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        ul ul, ol ul {
+            margin-left: 20px;
+            list-style-type: circle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Rencana Sistem Notifikasi</h1>
+            <div class="subtitle">Sistem Aplikasi Web Customer Service & Tracking Perbaikan</div>
+        </div>
+
+        <h2>Jenis Notifikasi</h2>
+        <ul>
+            <li><strong>Email</strong>: Metode utama, menggunakan Laravel Mail</li>
+            <li><strong>WhatsApp</strong>: Opsional, melalui integrasi API (misalnya, Twilio, 360Dialog)</li>
+        </ul>
+
+        <h2>Pemicu</h2>
+        <ul>
+            <li>Perubahan status tiket (verifikasi, penugasan, penyelesaian)</li>
+            <li>Pembaruan progres (langkah-langkah utama)</li>
+            <li>Pengingat eskalasi</li>
+            <li>Konfirmasi pembuatan tiket</li>
+        </ul>
+
+        <h2>Implementasi</h2>
+        <ul>
+            <li>Gunakan Laravel Events dan Listeners</li>
+            <li>Antrean notifikasi untuk kinerja</li>
+            <li>Simpan log notifikasi di database</li>
+        </ul>
+
+        <h2>Template Email</h2>
+        <ul>
+            <li>Tiket Dibuat: Konfirmasi dengan tautan pelacakan</li>
+            <li>Pembaruan Status: Status dan detail baru</li>
+            <li>Penyelesaian: Permintaan untuk rating</li>
+            <li>Eskalasi: Pengingat untuk admin/teknisi</li>
+        </ul>
+
+        <h2>Integrasi WhatsApp</h2>
+        <ul>
+            <li>Gunakan API Twilio untuk mengirim pesan</li>
+            <li>Pesan template untuk kepatuhan</li>
+            <li>Fallback ke email jika WhatsApp gagal</li>
+        </ul>
+
+        <h2>Preferensi Pengguna</h2>
+        <ul>
+            <li>Pelanggan dapat memilih metode notifikasi</li>
+            <li>Disimpan di profil pengguna atau tiket</li>
+        </ul>
+
+        <h2>Antrean dan Pekerjaan (Queue and Jobs)</h2>
+        <ul>
+            <li>Kelas <code>NotificationJob</code></li>
+            <li>Coba lagi pengiriman yang gagal</li>
+            <li>Pembatasan laju (rate limiting) untuk menghindari spam</li>
+        </ul>
+
+        <h2>Notifikasi Admin</h2>
+        <ul>
+            <li>Peringatan dashboard untuk tiket yang terlambat</li>
+            <li>Laporan email</li>
+            <li>Notifikasi real-time (masa depan: WebSockets)</li>
+        </ul>
+
+        <h2>Keamanan</h2>
+        <ul>
+            <li>Tidak ada data sensitif dalam notifikasi</li>
+            <li>Kunci API yang aman untuk layanan eksternal</li>
+        </ul>
+
+        <h2>Alur</h2>
+        <ol>
+            <li>Event dipicu (misalnya, <code>TicketStatusChanged</code>)</li>
+            <li>Listener mengantrekan <code>NotificationJob</code></li>
+            <li>Job mengirim email/WhatsApp berdasarkan preferensi pengguna</li>
+            <li>Catat hasilnya di tabel notifikasi</li>
+        </ol>
+
+        <h2>Catatan</h2>
+        <ul>
+            <li>Mulai dengan email, tambahkan WhatsApp nanti</li>
+            <li>Internasionalisasi untuk pesan</li>
+            <li>Opsi berhenti berlangganan (opt-out) untuk pelanggan</li>
+        </ul>
+
+        <div class="footer">
+            <p><strong>Dokumen Spesifikasi Kebutuhan Sistem</strong></p>
+            <p>Versi 1.0 | September 2025</p>
+        </div>
+    </div>
+</body>
+</html>

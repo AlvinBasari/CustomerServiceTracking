@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Dokumentasi Sistem - Sistem Pelacakan Layanan</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            line-height: 1.6; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #fff; 
+            color: #000; 
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border: 2px solid #000;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { 
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 16px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        h2 { 
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+        h3 { 
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        h4 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            margin-left: 10px;
+        }
+        .actor-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+            background-color: #f9f9f9;
+        }
+        .actor {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .actor-desc {
+            font-size: 12px;
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .usecase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        .usecase-table th, .usecase-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .usecase-table th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .usecase-detail {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000;
+        }
+        .usecase-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        .usecase-field {
+            margin-bottom: 8px;
+        }
+        .field-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        .field-value {
+            display: inline-block;
+        }
+        .scenario-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        .scenario-table th, .scenario-table td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: left;
+        }
+        .scenario-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .step-num {
+            text-align: center;
+            font-weight: bold;
+            width: 40px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #000;
+            text-align: center;
+            font-size: 10px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border: 1px solid #ccc;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        ul {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        ol {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        ul ul, ol ul {
+            margin-left: 20px;
+            list-style-type: circle;
+        }
+        .menu-list li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+        }
+        .menu-list li a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Menu Dokumentasi Sistem</h1>
+            <div class="subtitle">Sistem Aplikasi Web Customer Service & Tracking Perbaikan</div>
+        </div>
+
+        <h2>Ikhtisar Sistem</h2>
+        <p>Sistem ini adalah aplikasi web untuk mengelola layanan pelanggan dan pelacakan perbaikan produk. Sistem ini mendukung tiga aktor utama: Customer, Admin/Customer Service, dan Teknisi.</p>
+
+        <h2>Aktor Utama</h2>
+
+        <h3>Customer (Pelanggan)</h3>
+        <ul>
+            <li>Membuat laporan/tiket melalui QR unik per produk atau manual</li>
+            <li>Mengisi data pribadi (nama, email, nomor telepon)</li>
+            <li>Melihat status perbaikan (tracking)</li>
+            <li>Menerima notifikasi progres</li>
+            <li>Memberikan rating & feedback setelah perbaikan selesai</li>
+        </ul>
+
+        <h3>Admin / Customer Service (CS)</h3>
+        <ul>
+            <li>Verifikasi tiket yang masuk</li>
+            <li>Assign tiket ke teknisi</li>
+            <li>Mengelola produk & QR code</li>
+            <li>Memantau progres tiket</li>
+            <li>Menghasilkan laporan (export PDF/Excel)</li>
+            <li>Melihat rating & feedback dari customer</li>
+        </ul>
+
+        <h3>Teknisi</h3>
+        <ul>
+            <li>Melihat tiket yang ditugaskan</li>
+            <li>Update progres step by step (checklist)</li>
+            <li>Upload bukti perbaikan (foto/video)</li>
+            <li>Tandai tiket selesai</li>
+        </ul>
+
+        <h2>Fitur Sistem</h2>
+
+        <h3>Pelanggan</h3>
+        <ul>
+            <li>Login opsional (hanya untuk tracking personal history)</li>
+            <li>Laporan via QR unik per unit produk</li>
+            <li>Laporan manual untuk produk tanpa QR</li>
+            <li>Form laporan (data diri, deskripsi kerusakan, upload foto/video)</li>
+            <li>Tracking status perbaikan (timeline mirip pelacakan paket)</li>
+            <li>Notifikasi otomatis (email/WA) saat status tiket berubah</li>
+            <li>Rating & feedback setelah tiket selesai</li>
+        </ul>
+
+        <h3>Admin</h3>
+        <ul>
+            <li>Dashboard monitoring semua tiket</li>
+            <li>Verifikasi laporan dari customer</li>
+            <li>Assign tiket ke teknisi tertentu</li>
+            <li>CRUD data produk (tambah, hapus, generate QR unik)</li>
+            <li>Manajemen role (Super Admin, CS, Supervisor)</li>
+            <li>Laporan & statistik: jumlah tiket per periode, rata-rata waktu perbaikan, produktivitas teknisi</li>
+            <li>Export data tiket ke Excel/PDF</li>
+            <li>Sistem eskalasi: tiket yang lama tidak update &rarr; reminder</li>
+        </ul>
+
+        <h3>Teknisi</h3>
+        <ul>
+            <li>Dashboard daftar tiket yang ditugaskan</li>
+            <li>Detail tiket: data produk, deskripsi kerusakan, foto/video dari customer</li>
+            <li>Update progres dengan checklist perbaikan</li>
+            <li>Upload bukti before-after (foto/video)</li>
+            <li>Tandai tiket selesai &rarr; trigger notifikasi ke customer</li>
+        </ul>
+
+        <h2>Alur Utama Sistem</h2>
+        <img src="img/flowcart_general.svg" alt="Flowchart Alur Sistem Umum" style="max-width: 100%; height: auto; border: 1px solid #000; display: block; margin: 0 auto;">
+
+        <h2>Tumpukan Teknologi (Tech Stack)</h2>
+        <ul>
+            <li>Backend: Laravel 12 (atau terbaru)</li>
+            <li>Frontend: Laravel Blade dengan Tailwind CSS</li>
+            <li>Database: MySQL</li>
+            <li>Hosting: TBD (misal AWS, DigitalOcean)</li>
+            <li>Notifikasi: Email (Laravel Mail), WhatsApp (integrasi API jika diperlukan)</li>
+        </ul>
+
+        <h2>Daftar Dokumentasi</h2>
+        <ul class="menu-list">
+            <li><a href="use_cases_sistem_pelacakan.html">Spesifikasi Use Case</a></li>
+            <li><a href="api_documentation.html">Dokumentasi API</a></li>
+            <li><a href="roles_permissions.html">Matriks Peran & Izin Pengguna</a></li>
+            <li><a href="database_schema.html">Desain Skema Database</a></li>
+            <li><a href="workflow_design.html">Desain Alur Kerja Status Tiket & Pelacakan Progres</a></li>
+            <li><a href="notification_plan.html">Rencana Sistem Notifikasi</a></li>
+            <li><a href="auth_design.html">Desain Autentikasi & Otorisasi</a></li>
+        </ul>
+
+        <div class="footer">
+            <p><strong>Dokumen Spesifikasi Kebutuhan Sistem</strong></p>
+            <p>Versi 1.0 | September 2025</p>
+        </div>
+    </div>
+</body>
+</html>
